@@ -1,82 +1,113 @@
 "use client";
 
 import { useState } from "react";
-import { hackathons } from "../../data/hackthons";
-import { CalendarDays } from "lucide-react";
+import { ChevronsUpDown, ExternalLink, Trophy, X } from "lucide-react";
+import { hackathons } from "@/data/hackthons";
+import { SectionHeader } from "./section-divider";
 
 export default function HackathonSection() {
-  const [showAll, setShowAll] = useState(false);
-  const visibleHackathons = showAll ? hackathons : hackathons.slice(0, 3);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="px-4 py-16 bg-black text-white">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold mb-2 text-center">Achievements & Hackathons</h2>
-        <p className="text-center text-gray-400 mb-10">
-          I enjoy the thrill of turning ideas into prototypes during hackathons.
-        </p>
+    <section id="hackathons" className="scroll-mt-16 screen-line-after">
+      <SectionHeader
+        title="Hackathons"
+        subtitle="Rapid prototyping and shipped builds from competitive hackathons"
+        count={hackathons.length}
+      />
 
-        <div className="space-y-6">
-          {visibleHackathons.map((hack, i) => (
-            <div
-              key={i}
-              className="p-6 bg-[#111] border border-gray-800 rounded-xl shadow hover:shadow-md transition"
-            >
-              <div className="flex justify-between items-start">
-                <div className="flex gap-3 items-start">
-                  <span className="text-xl">{hack.icon}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold">{hack.name}</h3>
-                    <p className="text-gray-400">{hack.title}</p>
+      <div className="divide-y divide-[var(--edge)]">
+        {hackathons.map((hack, idx) => {
+          const isOpen = openIndex === idx;
+
+          return (
+            <div key={hack.name}>
+              <div
+                onClick={() => setOpenIndex(isOpen ? null : idx)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setOpenIndex(isOpen ? null : idx);
+                  }
+                }}
+                aria-expanded={isOpen}
+                className="flex cursor-pointer items-center justify-between gap-3 px-4 sm:px-6 py-3.5 hover:bg-[var(--surface)]/70 transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--edge)] bg-[var(--surface)] text-[var(--fg-muted)]">
+                    <Trophy className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm sm:text-base font-medium text-[var(--fg)]">
+                      {hack.name}
+                    </h3>
+                    <p className="truncate font-mono text-xs text-[var(--fg-muted)]">
+                      {hack.title} · {hack.date}
+                    </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-1 text-gray-400 text-sm">
-                  <CalendarDays size={16} />
-                  {hack.date}
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={hack.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    aria-label="View hackathon project"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--fg-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--fg)] transition-colors"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--fg-muted)]">
+                    {isOpen ? (
+                      <X className="h-3.5 w-3.5" />
+                    ) : (
+                      <ChevronsUpDown className="h-3.5 w-3.5" />
+                    )}
+                  </span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2 mt-4">
-                {hack.tech.map((t, j) => (
-                  <span
-                    key={j}
-                    className="text-sm px-3 py-1 bg-gray-800 rounded-full text-white"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
+              {isOpen && (
+                <div className="border-t border-[var(--edge)] bg-[var(--surface)]/40 px-4 sm:px-6 py-4 space-y-3">
+                  <div className="flex flex-wrap gap-4 font-mono text-xs">
+                    <a
+                      href={hack.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--fg)] underline underline-offset-4 hover:opacity-80"
+                    >
+                      Live project
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                    <a
+                      href={hack.site}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--fg-muted)] underline underline-offset-4 hover:text-[var(--fg)]"
+                    >
+                      Hackathon page
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
 
-              <div className="mt-4 flex gap-x-5">
-                <a
-                  href={hack.site}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block bg-gray-900 hover:bg-gray-700 text-white text-sm px-4 py-1 rounded-full"
-                >
-                  🔗 Visit Hackthon site
-                </a>
-                <a
-                  href={hack.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block bg-gray-900 hover:bg-gray-700 text-white text-sm px-4 py-1 rounded-full"
-                >
-                  🔗 View project
-                </a>
-              </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {hack.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-md border border-[var(--edge)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--fg-muted)]"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-          ))}
-        </div>
-
-        <div className="text-center mt-8">
-          <button
-            onClick={() => setShowAll(!showAll)}
-            className="text-sm px-4 py-2 border border-white rounded-full hover:bg-white hover:text-black transition"
-          >
-            {showAll ? "View Less" : "View More"}
-          </button>
-        </div>
+          );
+        })}
       </div>
     </section>
   );

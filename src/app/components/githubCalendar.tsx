@@ -1,32 +1,60 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import GitHubCalendar from "react-github-calendar";
+import { ExternalLink } from "lucide-react";
+import { SectionHeader } from "./section-divider";
 
-export default function GitHubActivity() {
+export default function GitHubContribution() {
+  const [scheme, setScheme] = useState<"dark" | "light">("dark");
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setScheme(
+        document.documentElement.classList.contains("dark") ? "dark" : "light"
+      );
+    };
+    syncTheme();
+
+    const observer = new MutationObserver(syncTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="mt-20 px-4 text-center">
-      <h3 className="text-3xl font-bold mb-6 text-white">GitHub Activity</h3>
-       <p className="text-gray-400 mb-8 text-sm">
-        My open-source activity over the last year
-      </p>
-      <br></br>
+    <section id="github" className="scroll-mt-16 screen-line-after">
+      <SectionHeader
+        title="GitHub Activity"
+        subtitle="Open-source contributions over the last year"
+      />
 
-      <div className="max-w-5xl mx-auto bg-[#0D1117] text-white p-6 rounded-xl shadow-md border border-gray-700">
-        <h4 className="text-xl font-semibold mb-4 text-white">GitHub Contributions</h4>
+      <div className="px-4 sm:px-6 py-5 space-y-4">
+        <div className="overflow-x-auto rounded-lg border border-[var(--edge)] bg-[var(--surface)] p-4">
+          <div className="min-w-[640px] flex justify-center">
+            <GitHubCalendar
+              username="abhishek-singh88"
+              blockSize={11}
+              blockMargin={4}
+              fontSize={12}
+              colorScheme={scheme}
+            />
+          </div>
+        </div>
 
-        <GitHubCalendar
-          username="abhishek-singh88" 
-          blockSize={13}
-          blockMargin={4}
-          fontSize={14}
-          colorScheme="dark"
-        />
-
-        <p className="mt-4 text-blue-400 underline text-sm">
-          <a href="https://github.com/abhishek-singh88" target="_blank" rel="noopener noreferrer">
-            View on GitHub
+        <div className="flex justify-end">
+          <a
+            href="https://github.com/abhishek-singh88"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--fg-muted)] underline underline-offset-4 hover:text-[var(--fg)] transition-colors"
+          >
+            github.com/abhishek-singh88
+            <ExternalLink className="h-3 w-3" />
           </a>
-        </p>
+        </div>
       </div>
     </section>
   );

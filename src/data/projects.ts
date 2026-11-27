@@ -1,52 +1,98 @@
+export interface ProjectItem {
+  title: string;
+  category: string;
+  description?: string;
+  highlights?: string[];
+  tech: string[];
+  github: string;
+  demo?: string;
+  image?: string;
+}
 
-export const projects = [
-
-    {
-    title: "Anchor testing suite",
-    description: "Anchor Testing Suite is an automated CLI tool that scans Solana smart contracts built with the Anchor framework, generates 50+ edge-case test scenarios automatically, and executes them against a local validator—delivering test coverage reports and PDA state analysis in minutes instead of hours.",
-    tech: ["Anchor", "rust", "LiteSVM", "clap", "GitHub Actions","TypeScript + ts-mocha", "Serde JSON", "Anyhow"],
+export const projects: ProjectItem[] = [
+  {
+    title: "Anchor Testing Suite",
+    category: "CLI Tool · Solana",
+    description:
+      "Automated CLI tool that scans Solana smart contracts built with the Anchor framework, generates 50+ edge-case test scenarios automatically, and executes them against a local validator—delivering test coverage reports and PDA state analysis in minutes instead of hours.",
+    tech: [
+      "Anchor",
+      "Rust",
+      "LiteSVM",
+      "clap",
+      "GitHub Actions",
+      "TypeScript",
+      "Serde JSON",
+      "Anyhow",
+    ],
     github: "https://github.com/Abhishek-singh88/anchor-testing-suite",
   },
   {
-    title: "MaskMind",
-    description: "MaskMind is a modern anonymous-feedback app inspired by NGL. It lets people share a public link, collect anonymous messages, and moderate their inbox with spam controls and blocked words",
-    tech: ["Nextjs", "Typescript", "MongoDB", "Tailwind CSS","NextAuth", "Zod","Resend"],
-    github: "https://github.com/Abhishek-singh88/maskMind",
-    demo: "https://mask-mind.vercel.app/",
-    image: "/maskmind.png"
+    title: "SyncMesh",
+    category: "Distributed Real-Time Engine",
+    highlights: [
+      "Architected a horizontally scalable, real-time collaboration engine using Yjs CRDTs and Fastify WebSockets, mathematically eliminating edit conflicts across concurrent document editors.",
+      "Implemented a Redis Pub/Sub backplane to synchronize binary CRDT payloads across multiple server nodes, and a sliding-window debouncer to batch keystrokes into single MongoDB writes, reducing database I/O by 99%.",
+      "Hardened the ingestion pipeline with a Redis atomic rate limiter (200 ops/sec per session) and validated system performance under concurrent load using Artillery stress testing.",
+    ],
+    tech: [
+      "TypeScript",
+      "Yjs CRDTs",
+      "Fastify",
+      "WebSockets",
+      "Redis Pub/Sub",
+      "MongoDB",
+      "Artillery",
+    ],
+    github: "https://github.com/Abhishek-singh88/syncMesh",
+    demo: "https://sync-mesh.vercel.app/",
   },
   {
-    title: "Service Ledger",
-    description: "Service Ledger is a decentralized marketplace where local businesses can create on-chain vouchers and customers can buy, hold, and redeem them using SLR tokens on Arbitrum Sepolia.It combines an ERC20 payment token with an ERC1155 voucher system, a business dashboard, and a consumer-friendly marketplace UI.",
-    tech: ["Nextjs", "Hardhat", "Solidity", "Ether.js", "Tailwind CSS","Pinata", "Alchemy"],
-    github: "https://github.com/Abhishek-singh88/Service-Ledger",
-    demo: "https://service-ledger.vercel.app/",
-    image: "/service-ledger.png"
+    title: "Research Desk (Multi-Document RAG Engine)",
+    category: "Enterprise AI · Hybrid RAG",
+    highlights: [
+      "Architected a full-stack, enterprise RAG platform with Next.js (TypeScript) and a containerized FastAPI backend to ingest, segment, and index 100+ page technical PDFs into a 3,072-dimensional vector space.",
+      "Engineered a hybrid retrieval engine in PostgreSQL using pgvector and full-text BM25 tsvectors, fusing dense cosine similarity and sparse keyword search via Reciprocal Rank Fusion (RRF) for sub-second candidate retrieval.",
+      "Integrated Gemini 3.5 for multi-turn query rewriting to resolve pronoun ambiguity, coupled with a Cohere cross-encoder reranker to suppress irrelevant context and enforce verifiable, page-level citations.",
+    ],
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Gemini 3.5",
+      "Cohere",
+      "Docker",
+    ],
+    github: "https://github.com/Abhishek-singh88/Research-Desk",
   },
-   {
-    title: "Solversity",
-    description: "Solversity is a comprehensive DeFi education platform built on Solana devnet that combines staking rewards, interactive learning modules, and NFT collections. Users can stake SOL tokens, complete educational quizzes about blockchain and DeFi concepts, and earn exclusive NFTs as rewards.",
-    tech: ["Nextjs", "Anchor", "Rust", "Solana/web3.js", "Tailwind CSS"],
-    github: "https://github.com/Abhishek-singh88/Solversity",
-    demo: "https://solversity.vercel.app/",
-    image: "/solversity.png"
-  }, 
-   {
-    title: "BaseBuilder",
-    description: "{Facrcaster mini app} BaseBuilder Showcase is a decentralized community-driven platform that serves as the 'Product Hunt for Base'. It helps users discover, review, and showcase the best applications in the Base ecosystem while building a vibrant community around Base builders.",
-    tech: ["Nextjs", "solidity", "web3.js", "Tailwind CSS","Farcaster sdk", "Alchemy"],
-    github: "https://github.com/Abhishek-singh88/BaseBuilder",
-    demo: "https://farcaster.xyz/miniapps/yHA1HDmJheVU/basebuilder",
-    image: "/basebuilder.png"
+  {
+    title: "MaskMind",
+    category: "Full-Stack Web App",
+    description:
+      "Modern anonymous-feedback app inspired by NGL. Lets users share a public link, collect anonymous messages, and moderate their inbox with spam controls and blocked words.",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "MongoDB",
+      "Tailwind CSS",
+      "NextAuth",
+      "Zod",
+      "Resend",
+    ],
+    github: "https://github.com/Abhishek-singh88/maskMind",
+    demo: "https://mask-mind.vercel.app/",
+    image: "/maskmind.png",
   },
-   {
+  {
     title: "Decentralized Drive",
-    description: "Built a decentralized application (dApp) that enables users to store and share images securely using IPFS (InterPlanetary File System) and Ethereum blockchain. Users can connect their crypto wallets, upload images to the IPFS network, and share files with other Ethereum addresses. This project emphasizes data ownership, privacy, and decentralization, eliminating reliance on centralized servers.",
-    tech: ["React", "solidity", "web3.js", "IPFS","pinata", "Alchemy"],
+    category: "dApp · Ethereum & IPFS",
+    description:
+      "Decentralized application enabling users to store and share images securely using IPFS and Ethereum. Users connect crypto wallets, upload files to IPFS, and share access with other Ethereum addresses with full data ownership.",
+    tech: ["React", "Solidity", "Web3.js", "IPFS", "Pinata", "Alchemy"],
     github: "https://github.com/Abhishek-singh88/Decentralize-drive",
     demo: "https://decentralize-drive77.netlify.app/",
-    image: "/Decentralized.png"
+    image: "/Decentralized.png",
   },
-  
 ];
-

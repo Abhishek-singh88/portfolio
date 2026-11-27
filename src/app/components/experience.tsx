@@ -1,54 +1,60 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { Briefcase } from "lucide-react";
 import { experiences } from "@/data/experience";
+import { SectionHeader } from "./section-divider";
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-16 bg-background text-foreground">
-      <div className="max-w-5xl mx-auto px-6">
-        <h2 className="text-4xl font-bold text-center mb-12">Experience</h2>
+    <section id="experience" className="scroll-mt-16 screen-line-after">
+      <SectionHeader
+        title="Experience"
+        subtitle="My professional journey across backend engineering and blockchain development"
+        count={experiences.length}
+      />
 
-        <div className="space-y-6">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              viewport={{ once: true }}
-              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[#111827] border border-border rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300"
-            >
-              {/* Left section (Logo + Text) */}
-              <div className="flex items-center gap-4 sm:gap-6">
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden bg-gray-800 flex items-center justify-center flex-shrink-0">
+      <div className="divide-y divide-[var(--edge)]">
+        {experiences.map((exp) => (
+          <div
+            key={`${exp.company}-${exp.role}`}
+            className="px-4 sm:px-6 py-4 hover:bg-[var(--surface)]/60 transition-colors"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="flex items-center gap-3.5">
+                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[var(--edge)] bg-[var(--surface)]">
                   <Image
                     src={exp.logo}
                     alt={exp.company}
-                    width={64}
-                    height={64}
+                    fill
                     className="object-cover"
                   />
                 </div>
 
                 <div>
-                  <h3 className="text-lg sm:text-xl font-semibold">
-                    {exp.role}
-                  </h3>
-                  <p className="text-blue-400 font-medium text-sm sm:text-base">
-                    {exp.company}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm sm:text-base font-medium text-[var(--fg)]">
+                      {exp.company}
+                    </h3>
+                    {exp.type && (
+                      <span className="rounded border border-[var(--edge)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)]">
+                        {exp.type}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-0.5 flex items-center gap-1.5 font-mono text-xs text-[var(--fg-muted)]">
+                    <Briefcase className="h-3 w-3 shrink-0 text-[var(--fg-subtle)]" />
+                    <span>{exp.role}</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Duration (right side on desktop, below on mobile) */}
-              <p className="text-gray-400 text-sm sm:text-right sm:min-w-[150px]">
+              <div className="font-mono text-xs text-[var(--fg-muted)] sm:text-right pl-[54px] sm:pl-0">
                 {exp.duration}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

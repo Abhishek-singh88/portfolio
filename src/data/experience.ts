@@ -1,27 +1,35 @@
-export interface Experience {
+export interface ExperienceItem {
   company: string;
   role: string;
   logo: string;
   duration: string;
+  status?: "current" | "former" | "cohort";
+  type?: string;
 }
 
-export const experiences: Experience[] = [
+export const experiences: ExperienceItem[] = [
   {
-    company: "Cardium games",
-    role: "Backend developer Intern",
+    company: "Cardium Games",
+    role: "Backend Developer Intern",
     logo: "/cardium.jpg",
-    duration: "April 2026 – Aug 2026",
-  },  
+    duration: "04.2026 – 08.2026",
+    status: "former",
+    type: "Internship",
+  },
   {
     company: "Turbin3",
     role: "Builder",
     logo: "/turbin3.jpg",
-    duration: "Jan 2026 – Mar 2026",
+    duration: "01.2026 – 03.2026",
+    status: "cohort",
+    type: "Solana Cohort",
   },
   {
     company: "Solia Network",
     role: "Blockchain Development Intern",
     logo: "/solia.jpg",
-    duration: "Oct 2025 – Jan 2026",
+    duration: "10.2025 – 01.2026",
+    status: "former",
+    type: "Internship",
   },
 ];

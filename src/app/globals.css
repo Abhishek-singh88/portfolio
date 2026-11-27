@@ -1,4 +1,95 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Geist:wght@400..700&display=swap");
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
 
+:root {
+  --bg: #ffffff;
+  --surface: #fafafa;
+  --surface-hover: #f4f4f5;
+  --edge: #e4e4e7;
+  --edge-strong: #d4d4d8;
+  --fg: #09090b;
+  --fg-muted: #52525b;
+  --fg-subtle: #a1a1aa;
+  --pattern-fg: rgba(9, 9, 11, 0.07);
+  --dot-fg: rgba(9, 9, 11, 0.16);
+}
+
+.dark {
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-hover: #18181b;
+  --edge: #27272a;
+  --edge-strong: #3f3f46;
+  --fg: #fafafa;
+  --fg-muted: #a1a1aa;
+  --fg-subtle: #52525b;
+  --pattern-fg: rgba(255, 255, 255, 0.06);
+  --dot-fg: rgba(255, 255, 255, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Full-bleed horizontal hairlines extending from the centered column */
+.screen-line-before,
+.screen-line-after {
+  position: relative;
+}
+
+.screen-line-before::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 1px;
+  background-color: var(--edge);
+  pointer-events: none;
+}
+
+.screen-line-after::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 1px;
+  background-color: var(--edge);
+  pointer-events: none;
+}
+
+/* Diagonal architectural hatch divider */
+.bg-hatch {
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+/* Subtle dot-matrix cover pattern */
+.bg-dot-grid {
+  background-image: radial-gradient(var(--dot-fg) 1px, transparent 1px);
+  background-size: 16px 16px;
+}

@@ -1,33 +1,37 @@
-import Hero from './components/hero';
-import About from './components/about';
-import Skills from './components/skill';
-import GitHubContribution from './components/githubCalendar';
-import Projects from './components/projects';
-import Contact from './components/contact';
-import Footer from './components/footer';
-import Experience from './components/experience';
-
+import Header from "./components/header";
+import Hero from "./components/hero";
+import Experience from "./components/experience";
+import Projects from "./components/projects";
+import About from "./components/about";
+import Skills from "./components/skill";
+import GitHubContribution from "./components/githubCalendar";
+import Contact from "./components/contact";
+import Footer from "./components/footer";
+import { HatchDivider } from "./components/section-divider";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white px-4 py-30">
-      <div className="max-w-5xl mx-auto">
-        <Hero />
-        <About />
-        <br></br>
-        <br></br>
-        <Skills/>
-        <br></br>
-        <br></br>
-        <Experience/>
-        <br></br>
-        <GitHubContribution/>
-        <br></br>
-        <Projects />
-        <Contact />
-        <br></br>
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
+      <div className="mx-auto max-w-3xl border-x border-[var(--edge)]">
+        <Header />
+        <main>
+          <Hero />
+          <HatchDivider />
+          <Experience />
+          <HatchDivider />
+          <Projects />
+          <HatchDivider />
+          <About />
+          <HatchDivider />
+          <Skills />
+          <HatchDivider />
+          <GitHubContribution />
+          <HatchDivider />
+          <Contact />
+          <HatchDivider />
+        </main>
         <Footer />
       </div>
-    </main>
+    </div>
   );
 }

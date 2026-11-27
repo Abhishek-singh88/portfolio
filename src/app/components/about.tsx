@@ -1,20 +1,33 @@
+import { SectionHeader } from "./section-divider";
+
 export default function About() {
   return (
-    <section className="mt-20">
-      <h3 className="text-2xl font-semibold mb-4">About Me</h3>
-      <p className="text-gray-400">
-        I&rsquo;m a passionate developer with a strong interest in Backend, System Design, and blockchain technologies.
-        I enjoy building software, designing scalable systems, experimenting with tools like React, Next.js, Node.js,
-        Solidity, and Rust, and exploring the Web3 ecosystem.
+    <section id="about" className="scroll-mt-16 screen-line-after">
+      <SectionHeader title="About" />
 
-        <br /><br />
+      <div className="px-4 sm:px-6 py-5 space-y-4 font-mono text-xs sm:text-sm leading-relaxed text-[var(--fg-muted)]">
+        <p>
+          I&rsquo;m a Software &amp; Blockchain Developer with a strong focus on{" "}
+          <span className="text-[var(--fg)]">
+            Backend Engineering, System Design, and Web3 infrastructure
+          </span>
+          . I enjoy building scalable software and decentralized applications
+          across both traditional web stacks and blockchain ecosystems.
+        </p>
 
-        Always eager to learn and take on new challenges, I believe in writing clean, efficient code and designing
-        reliable systems that solve real-world problems. Whether it’s a hackathon project, a personal build,
-        or a complex system, I love turning ideas into practical solutions and bringing tech to life.
+        <p>
+          My work spans full-stack TypeScript and Next.js applications, smart
+          contracts in Solidity and Rust (Anchor), and developer tooling for
+          testing and automating on-chain workflows.
+        </p>
 
-      </p>
-
+        <ul className="list-disc pl-5 space-y-1.5 text-[var(--fg-muted)]">
+          <li>Backend APIs, data modeling, and scalable system architecture</li>
+          <li>Solana programs, Anchor testing suites, and DeFi mechanics</li>
+          <li>EVM smart contracts (Solidity, Hardhat) and IPFS storage dApps</li>
+          <li>Full-stack Next.js, TypeScript, and modern UI engineering</li>
+        </ul>
+      </div>
     </section>
   );
 }
