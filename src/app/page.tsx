@@ -2,8 +2,8 @@ import Header from "./components/header";
 import Hero from "./components/hero";
 import Experience from "./components/experience";
 import Projects from "./components/projects";
+import Writing from "./components/writing";
 import About from "./components/about";
-import Skills from "./components/skill";
 import GitHubContribution from "./components/githubCalendar";
 import Contact from "./components/contact";
 import Footer from "./components/footer";
@@ -21,9 +21,9 @@ export default function Home() {
           <HatchDivider />
           <Projects />
           <HatchDivider />
-          <About />
+          <Writing />
           <HatchDivider />
-          <Skills />
+          <About />
           <HatchDivider />
           <GitHubContribution />
           <HatchDivider />

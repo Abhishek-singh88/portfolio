@@ -53,7 +53,7 @@ export default function Hero() {
         <div className="flex flex-col">
           <div className="flex flex-1 items-end px-4 pb-1.5 pt-3">
             <span className="font-mono text-[11px] text-[var(--fg-subtle)] select-none">
-              text-3xl font-semibold tracking-tight
+              $ whoami
             </span>
           </div>
 
@@ -63,7 +63,7 @@ export default function Hero() {
                 Abhishek Singh
               </h1>
               <span
-                title="Software & Blockchain Developer"
+                title="Backend & Distributed Systems Engineer"
                 className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/15 text-sky-400"
               >
                 <Check className="h-3 w-3 stroke-[2.5]" />
@@ -73,7 +73,7 @@ export default function Hero() {
 
           <div className="border-t border-[var(--edge)] px-4 py-2">
             <p className="font-mono text-xs sm:text-sm text-[var(--fg-muted)]">
-              Software &amp; Blockchain Developer
+              Backend &amp; Distributed Systems Engineer
             </p>
           </div>
         </div>
@@ -92,10 +92,10 @@ export default function Hero() {
             <Code2 className="h-3.5 w-3.5" />
           </span>
           <span className="font-mono text-xs sm:text-sm text-[var(--fg)]">
-            Backend, System Design &amp; Web3 Developer
+            Distributed Systems, Backend Infra &amp; Web3
           </span>
           <span className="rounded border border-[var(--edge)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--fg-muted)]">
-            Solana &amp; EVM
+            Rust · TS · Python
           </span>
         </div>
 

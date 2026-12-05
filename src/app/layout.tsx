@@ -3,9 +3,9 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Abhishek Singh - Software & Blockchain Developer",
+  title: "Abhishek Singh - Backend & Distributed Systems Engineer",
   description:
-    "Portfolio of Abhishek Singh — Backend, System Design, Solana, and Full-Stack Web3 Developer.",
+    "Portfolio of Abhishek Singh — Backend Engineering, Distributed Systems, Hybrid RAG, and Web3 Infrastructure.",
 };
 
 const themeScript = `

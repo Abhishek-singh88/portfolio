@@ -6,6 +6,7 @@ import { Github, Moon, Sun } from "lucide-react";
 const navItems = [
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Writing", href: "#writing" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
