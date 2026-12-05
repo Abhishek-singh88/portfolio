@@ -33,8 +33,7 @@ export default function Footer() {
   return (
     <footer className="px-4 sm:px-6 pt-6 pb-8 text-center">
       <p className="font-mono text-xs text-[var(--fg-muted)]">
-        &copy; {new Date().getFullYear()} Abhishek Singh. Built with Next.js &amp;
-        Tailwind CSS.
+        &copy; {new Date().getFullYear()} Abhishek Singh. Built with ❤️
       </p>
 
       <div className="mt-4 inline-flex items-center divide-x divide-[var(--edge)] rounded-md border border-[var(--edge)] bg-[var(--surface)]">
