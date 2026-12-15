@@ -10,24 +10,27 @@ export interface ProjectItem {
 }
 
 export const projects: ProjectItem[] = [
-  {
-    title: "Anchor Testing Suite",
-    category: "CLI Tool · Solana",
-    description:
-      "Automated CLI tool that scans Solana smart contracts built with the Anchor framework, generates 50+ edge-case test scenarios automatically, and executes them against a local validator—delivering test coverage reports and PDA state analysis in minutes instead of hours.",
-    tech: [
-      "Anchor",
-      "Rust",
-      "LiteSVM",
-      "clap",
-      "GitHub Actions",
-      "TypeScript",
-      "Serde JSON",
-      "Anyhow",
+    {
+    title: "broll",
+    category: "CLI Tool · Developer Tooling",
+    highlights: [
+      "Built and published a zero-config Node.js CLI (broll-cli on npm) that converts declarative YAML workflows or interactive Chrome sessions (broll record) into compressed GIF and H.264 MP4 product demos.",
+      "Engineered a Playwright Core automation and DOM overlay pipeline featuring interpolated cursor paths, click ripples, keystroke HUDs, step captions, managed dev-server lifecycles, and blank-frame trimming.",
+      "Implemented a multi-stage FFmpeg filtergraph combining frame-evaluated auto-zoom, rounded macOS window compositing via alphamerge, and two-pass palettegen/paletteuse compression under GitHub's 10 MB limit.",
     ],
-    github: "https://github.com/Abhishek-singh88/anchor-testing-suite",
+    tech: [
+      "Node.js",
+      "Playwright Core",
+      "FFmpeg",
+      "JavaScript (ESM)",
+      "Commander.js",
+      "YAML",
+      "HTML/CSS",
+    ],
+    github: "https://github.com/Abhishek-singh88/broll",
+    demo: "https://www.npmjs.com/package/broll-cli",
   },
-  {
+    {
     title: "SyncMesh",
     category: "Distributed Real-Time Engine",
     highlights: [
@@ -46,6 +49,23 @@ export const projects: ProjectItem[] = [
     ],
     github: "https://github.com/Abhishek-singh88/syncMesh",
     demo: "https://sync-mesh.vercel.app/",
+  },
+  {
+    title: "Anchor Testing Suite",
+    category: "CLI Tool · Solana",
+    description:
+      "Automated CLI tool that scans Solana smart contracts built with the Anchor framework, generates 50+ edge-case test scenarios automatically, and executes them against a local validator—delivering test coverage reports and PDA state analysis in minutes instead of hours.",
+    tech: [
+      "Anchor",
+      "Rust",
+      "LiteSVM",
+      "clap",
+      "GitHub Actions",
+      "TypeScript",
+      "Serde JSON",
+      "Anyhow",
+    ],
+    github: "https://github.com/Abhishek-singh88/anchor-testing-suite",
   },
   {
     title: "Research Desk (Multi-Document RAG Engine)",
